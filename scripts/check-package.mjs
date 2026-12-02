@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
+import packedArchive from './helpers/packed-archive.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), 'route-manager-package-'));
@@ -32,12 +33,12 @@ const run = (args, cwd = scratch) => {
 run([npmCli, 'pkg', 'delete', 'scripts.prepare'], join(root, 'lib'));
 
 // Pack the release directory, exactly as semantic-release does.
-const pack = JSON.parse(
+const pack = packedArchive(
   run(
     [npmCli, 'pack', '--ignore-scripts', '--json', '--pack-destination', scratch],
     join(root, 'lib'),
   ),
-)[0];
+);
 const files = new Set(pack.files.map(({ path }) => path));
 
 // Preserve public entries and package documents; internal chunk names may change.
