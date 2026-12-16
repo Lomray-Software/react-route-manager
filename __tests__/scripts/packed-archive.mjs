@@ -23,6 +23,7 @@ describe('packedArchive', () => {
       [{ filename: pack.filename }],
       [{ ...pack, files: [null] }],
       [{ ...pack, files: [{}] }],
+      [{ ...pack, files: [...pack.files, { path: 42 }] }],
       null,
     ]) {
       expect(() => {
