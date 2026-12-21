@@ -57,7 +57,7 @@
     "prettier": "^3.9.8",
     "react": "^19.3.0",
     "react-router": "^8.4.0",
-    "rollup": "^4.21.2",
+    "rollup": "^5.0.2",
     "rollup-plugin-copy": "^3.5.0",
     "semantic-release": "^26.0.1",
     "sinon": "^22.1.0",
